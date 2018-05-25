@@ -29,4 +29,31 @@ project-
 
 ### webpack部分
 
+#### 安装
+- 前提：安装了node以及npm工具（或者cnpm，建议使用cnpm，安装包的速度比较快）
+
+- 安装：
+    - 必备的依赖包：webpack,webpack-cli
+    - 安装代码：
+        ```javascript
+        npm i --save-dev webpack webpack-cli
+        ```
+    - 利用npm脚本运行：
+        - 需要在package.json文件中添加配置：
+            ```javascript
+            "scripts": {
+                "start": "webpack --config webpack.config.js"
+            }
+            ```
+        - 运行：
+            ```javascript
+            npm start
+            ```
+            这样就可以利用脚本命令来直接执行webpack了
+    - 注意：webpack还有全局安装，但是官方更加推荐的方式还是上面的在项目中安装
+- 学习
+    - webpack的四大核心概念
+    - 开始使用webpack
+    
+
 ### node部分
