@@ -53,6 +53,66 @@ project-
     - 注意：webpack还有全局安装，但是官方更加推荐的方式还是上面的在项目中安装
 - 学习
     - webpack的四大核心概念
+        - Entry 入口文件
+
+            一般用于指定入口文件，即需要进行编译和压缩的
+            ```javascript
+            module.exports = {
+                entry: './src/index.js'
+            }
+            ```
+        - Output 输出文件
+           
+            output属性用于说明webpack输出文件的目录，以及输出文件的命名规则
+            
+            例如：
+            ```javascript
+            const path = require('path');
+
+            module.exports = {
+                entry: './src/index.js',
+                output: {
+                    path: path.resolve(__dirname, 'dist'),
+                    filename: 'index.bundle.js'
+                }
+            }
+            ```
+        - Loader 加载器
+
+            webpack默认只能解析js脚本，而loader的作用就是可以让webpack处理各种不同类型的资源文件，并把它们转换成模块化的资源
+
+            加载期使用module字段来表示，下面最基本的两个参数是：test，use
+
+            test属性的值表示需要进行转换的文件（一般都是正则去匹配文件）
+
+            use指定对文件进行转换的加载器
+
+            例如：
+            ```javascript
+            module.exports = {
+                module: {
+                    // 规则
+                    rules: [
+                        {test: /\.txt$/, use: 'raw-loader'}
+                    ]
+                }
+            }
+            ```
+        - Plugins 插件
+
+            loader转换器可以满足基本类型的文件模块化，而plugins能执行更多更丰富的任务，例如：优化捆绑模块、管理资源、注入环境变量
+
+            为了使用各种插件，使用之前需要require()进行引入，并将它添加到plugins数组中
+
+            例如：
+            ```javascript
+            const HtmlWebpackPlugin = require('html-webapck-plugin');
+            module.exports = {
+                plugins: [
+                    new HtmlWebpackPlugin({template: './src/indexhtml'})
+                ]
+            }
+            ```
     - 开始使用webpack
     
 
