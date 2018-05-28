@@ -114,6 +114,21 @@ project-
             }
             ```
     - 开始使用webpack
+
+        指定入口文件(entry)，输出文件(output)，资源处理规则(module)以及使用到的插件(plugins)这四个最基本最核心的内容
     
 
 ### node部分
+
+#### express
+
+    express作为服务层，作为本地的，启动一个web服务
+
+    使用到比较重要的npm包：
+
+        - express
+            用于启动web服务，提供本地服务器
+        - http-proxy-middleware
+            用于做服务器代理，可以自由配置代理（可解决跨域请求的问题）
+        - webpack
+            服务器端直接使用webpack来运行打包配置文件
