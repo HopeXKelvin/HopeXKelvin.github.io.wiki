@@ -130,5 +130,5 @@ project-
             用于启动web服务，提供本地服务器
         - http-proxy-middleware
             用于做服务器代理，可以自由配置代理（可解决跨域请求的问题）
-        - webpack
+        - webpack,webpack-dev-middleware,webpack-hot-middleware
             服务器端直接使用webpack来运行打包配置文件
